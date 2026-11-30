@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAFTAAR | Luxury Leather Clothing & Streetwear</title>
+  <!-- Google Fonts: Syne for bold display headings & Plus Jakarta Sans for crisp readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET (Catchy Obsidian, Electric Amber & Cognac Theme)
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #0b0a09;
+      --bg-surface: #151311;
+      --bg-card: #1d1916;
+      --bg-elevated: #27211d;
+      --accent-amber: #ff9e00;
+      --accent-amber-hover: #ffb703;
+      --accent-cognac: #c84b11;
+      --accent-crimson: #9e2a2b;
+      --text-primary: #faf8f5;
+      --text-secondary: #b8afa6;
+      --text-muted: #7a7169;
+      --border-subtle: rgba(255, 158, 0, 0.18);
+      --border-strong: rgba(255, 158, 0, 0.45);
+      --shadow-glow: 0 12px 35px rgba(255, 158, 0, 0.16);
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.55);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --transition: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Syne', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* ==========================================================================
+       NEON BRIGHT LIGHT HOVER EFFECT & RAFTAAR BRAND ANIMATION
+       ========================================================================== */
+    @keyframes raftaarKineticPulse {
+      0%, 100% {
+        text-shadow:
+          0 0 8px rgba(255, 183, 3, 0.75),
+          0 0 18px rgba(255, 123, 0, 0.55),
+          0 0 32px rgba(255, 158, 0, 0.35);
+        letter-spacing: 0.06em;
+        transform: skewX(0deg);
+      }
+      50% {
+        text-shadow:
+          0 0 14px #fff3b0,
+          0 0 28px #ffb703,
+          0 0 46px #ff7b00,
+          0 0 65px rgba(255, 158, 0, 0.8);
+        letter-spacing: 0.11em;
+        transform: skewX(-4deg);
+      }
+    }
+
+    @keyframes badgeSpeedGlow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(255, 158, 0, 0.6), 0 0 24px rgba(200, 75, 17, 0.4);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 22px #ffb703, 0 0 38px #ff7b00;
+        transform: scale(1.07);
+      }
+    }
+
+    .raftaar-animated {
+      display: inline-block;
+      background: linear-gradient(90deg, #ffffff 0%, #ffb703 45%, #ff7b00 80%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: raftaarKineticPulse 2.8s ease-in-out infinite;
+    }
+
+    /* Bright Neon Light Hover Around Words & Headings */
+    h1:hover, h2:hover, h3:hover, h4:hover,
+    p:hover, span:hover, a:hover, label:hover,
+    strong:hover, li:hover, .hero-pill:hover,
+    .section-eyebrow:hover, .product-title:hover {
+      color: #fffdf7;
+      text-shadow:
+        0 0 7px rgba(255, 245, 200, 0.9),
+        0 0 16px rgba(255, 183, 3, 0.9),
+        0 0 28px rgba(255, 123, 0, 0.85),
+        0 0 42px rgba(255, 158, 0, 0.65);
+      transition: text-shadow 0.22s ease, color 0.22s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Utility Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #ffb703 0%, #ff7b00 50%, #e85d04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ==========================================================================
+       2. TOP ANNOUNCEMENT BAR & STICKY NAVIGATION (Pure CSS Mobile & Cart Toggles)
+       ========================================================================== */
+    .announcement-bar {
+      background: linear-gradient(90deg, var(--accent-cognac), var(--accent-amber), var(--accent-cognac));
+      color: #0b0a09;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.55rem 1rem;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(11, 10, 9, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-cognac));
+      color: #0b0a09;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      animation: badgeSpeedGlow 2.8s ease-in-out infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      position: relative;
+      padding: 0.4rem 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent-amber);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Pure CSS Cart Toggle Button */
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cart-btn:hover {
+      background: var(--accent-amber);
+      color: #0b0a09;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .cart-count {
+      background: var(--accent-cognac);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-count::after {
+      content: counter(bag-items);
+    }
+
+    .cart-btn:hover .cart-count {
+      background: #0b0a09;
+      color: var(--accent-amber);
+    }
+
+    /* Hidden Checkboxes for Pure CSS Drawers & Auto-Syncing Shopping Bag */
+    .hidden-toggle,
+    .global-bag-state {
+      display: none;
+    }
+
+    /* Pure CSS Counter tracking every selected product automatically */
+    body {
+      counter-reset: bag-items;
+    }
+
+    #prod-select-1:checked,
+    #prod-select-2:checked,
+    #prod-select-3:checked,
+    #prod-select-4:checked,
+    #prod-select-5:checked,
+    #prod-select-6:checked {
+      counter-increment: bag-items;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       3. PURE CSS SLIDE-OVER SHOPPING BAG DRAWER & LIVE TOAST NOTIFICATION
+       ========================================================================== */
+    @keyframes toastSlidePop {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .bag-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 950;
+      background: linear-gradient(135deg, #1f1914, #120f0c);
+      border: 1px solid var(--accent-amber);
+      box-shadow: 0 0 25px rgba(255, 158, 0, 0.45), 0 15px 35px rgba(0, 0, 0, 0.85);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.25rem;
+      display: none;
+      align-items: center;
+      gap: 0.85rem;
+      max-width: 350px;
+      animation: toastSlidePop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Show notification automatically whenever ANY product is selected */
+    #prod-select-1:checked ~ .bag-toast,
+    #prod-select-2:checked ~ .bag-toast,
+    #prod-select-3:checked ~ .bag-toast,
+    #prod-select-4:checked ~ .bag-toast,
+    #prod-select-5:checked ~ .bag-toast,
+    #prod-select-6:checked ~ .bag-toast {
+      display: flex;
+    }
+
+    .bag-toast-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-amber), #ff7b00);
+      color: #0b0a09;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(255, 183, 3, 0.7);
+    }
+
+    .bag-toast-text strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent-amber);
+    }
+
+    .bag-toast-text span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .bag-toast-open {
+      background: var(--accent-amber);
+      color: #0b0a09;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cart-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-strong);
+      z-index: 1001;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.8);
+    }
+
+    #cart-toggle:checked ~ .cart-drawer-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #cart-toggle:checked ~ .cart-drawer {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .close-drawer {
+      cursor: pointer;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .close-drawer:hover {
+      background: var(--accent-cognac);
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .empty-bag-msg {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+    }
+
+    /* Hide empty bag placeholder when any product is selected */
+    #prod-select-1:checked ~ .cart-drawer .empty-bag-msg,
+    #prod-select-2:checked ~ .cart-drawer .empty-bag-msg,
+    #prod-select-3:checked ~ .cart-drawer .empty-bag-msg,
+    #prod-select-4:checked ~ .cart-drawer .empty-bag-msg,
+    #prod-select-5:checked ~ .cart-drawer .empty-bag-msg,
+    #prod-select-6:checked ~ .cart-drawer .empty-bag-msg {
+      display: none;
+    }
+
+    .drawer-item {
+      display: none;
+      gap: 0.9rem;
+      align-items: center;
+      background: var(--bg-card);
+      padding: 0.8rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      animation: toastSlidePop 0.25s ease forwards;
+    }
+
+    /* Automatically reveal each product inside the bag drawer when selected */
+    #prod-select-1:checked ~ .cart-drawer .bag-item-1,
+    #prod-select-2:checked ~ .cart-drawer .bag-item-2,
+    #prod-select-3:checked ~ .cart-drawer .bag-item-3,
+    #prod-select-4:checked ~ .cart-drawer .bag-item-4,
+    #prod-select-5:checked ~ .cart-drawer .bag-item-5,
+    #prod-select-6:checked ~ .cart-drawer .bag-item-6 {
+      display: flex;
+    }
+
+    .drawer-item img {
+      width: 60px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .drawer-item-info {
+      flex: 1;
+    }
+
+    .drawer-item-info h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .drawer-item-info p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .drawer-item-price {
+      color: var(--accent-amber);
+      font-weight: 700;
+      margin-top: 0.25rem;
+      font-size: 0.88rem;
+    }
+
+    .remove-item-btn {
+      font-size: 0.74rem;
+      color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.12);
+      border: 1px solid rgba(255, 107, 107, 0.35);
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .remove-item-btn:hover {
+      background: #ff6b6b;
+      color: #0b0a09;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .bag-items-counter-text::after {
+      content: counter(bag-items) " item(s)";
+    }
+
+    .cart-btn:hover .cart-count {
+      background: #0b0a09;
+      color: var(--accent-amber);
+    }
+
+    /* Hidden Checkboxes for Pure CSS Drawers */
+    .hidden-toggle {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       3. PURE CSS SLIDE-OVER SHOPPING BAG DRAWER
+       ========================================================================== */
+    .cart-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-strong);
+      z-index: 1001;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.8);
+    }
+
+    #cart-toggle:checked ~ .cart-drawer-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #cart-toggle:checked ~ .cart-drawer {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .close-drawer {
+      cursor: pointer;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .close-drawer:hover {
+      background: var(--accent-cognac);
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .drawer-item {
+      display: flex;
+      gap: 1rem;
+      background: var(--bg-card);
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .drawer-item img {
+      width: 68px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+
+    .drawer-item-info h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .drawer-item-info p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .drawer-item-price {
+      color: var(--accent-amber);
+      font-weight: 700;
+      margin-top: 0.35rem;
+      font-size: 0.92rem;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 5.5rem 0 6rem;
+      background: 
+        radial-gradient(circle at 80% 25%, rgba(200, 75, 17, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(255, 158, 0, 0.14), transparent 45%),
+        var(--bg-obsidian);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 158, 0, 0.12);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-amber);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.65rem, 5.2vw, 4.4rem);
+      line-height: 1.06;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, var(--accent-amber), #ff7b00);
+      color: #0b0a09;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.95rem 2rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 158, 0, 0.3);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(255, 158, 0, 0.48);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.95rem 2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-amber);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-item h3 {
+      font-size: 1.65rem;
+      color: var(--accent-amber);
+    }
+
+    .stat-item p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-card);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 530px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .hero-floating-tag {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      background: rgba(21, 19, 17, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-floating-tag span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-floating-tag strong {
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       5. BRAND HIGHLIGHTS STRIP
+       ========================================================================== */
+    .highlights-strip {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 2.5rem 0;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .highlight-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .highlight-box:hover {
+      border-color: var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .highlight-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(255, 158, 0, 0.12);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+
+    .highlight-box h4 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .highlight-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       6. COLLECTION SECTION (Pure CSS Category Filter + Product Cards + Modals)
+       ========================================================================== */
+    .section {
+      padding: 6rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.25rem;
+    }
+
+    .section-eyebrow {
+      color: var(--accent-amber);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Pure CSS Radio Filter System */
+    .filter-radio {
+      display: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .filter-label {
+      padding: 0.65rem 1.45rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-label:hover {
+      border-color: var(--accent-amber);
+      color: var(--text-primary);
+    }
+
+    #filter-all:checked ~ .filter-tabs label[for="filter-all"],
+    #filter-jackets:checked ~ .filter-tabs label[for="filter-jackets"],
+    #filter-coats:checked ~ .filter-tabs label[for="filter-coats"],
+    #filter-apparel:checked ~ .filter-tabs label[for="filter-apparel"] {
+      background: linear-gradient(135deg, var(--accent-amber), #ff7b00);
+      color: #0b0a09;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(255, 158, 0, 0.3);
+    }
+
+    /* Filtering Logic */
+    #filter-jackets:checked ~ .product-grid .product-card:not([data-category="jackets"]),
+    #filter-coats:checked ~ .product-grid .product-card:not([data-category="coats"]),
+    #filter-apparel:checked ~ .product-grid .product-card:not([data-category="apparel"]) {
+      display: none;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Highlight selected product card with bright neon amber border */
+    #prod-select-1:checked ~ .section .card-1,
+    #prod-select-2:checked ~ .section .card-2,
+    #prod-select-3:checked ~ .section .card-3,
+    #prod-select-4:checked ~ .section .card-4,
+    #prod-select-5:checked ~ .section .card-5,
+    #prod-select-6:checked ~ .section .card-6 {
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 26px rgba(255, 158, 0, 0.35);
+    }
+
+    .product-select-overlay {
+      cursor: pointer;
+      display: block;
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(11, 10, 9, 0.85);
+      backdrop-filter: blur(8px);
+      color: var(--accent-amber);
+      border: 1px solid var(--border-strong);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .quick-view-trigger {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      background: rgba(11, 10, 9, 0.9);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition);
+    }
+
+    .product-card:hover .quick-view-trigger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quick-view-trigger:hover {
+      background: var(--accent-amber);
+      color: #0b0a09;
+    }
+
+    .product-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .product-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    /* Interactive Pure CSS Size Pills */
+    .size-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .size-selector span.label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-right: 0.35rem;
+    }
+
+    .size-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .size-pill:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+    /* Pure CSS Add to Bag Toggle State Synced with Global Bag Checkboxes */
+    .add-bag-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .add-bag-btn:hover {
+      background: var(--accent-amber);
+      color: #0b0a09;
+      box-shadow: 0 0 18px rgba(255, 183, 3, 0.65);
+    }
+
+    .add-bag-btn .added-text {
+      display: none;
+    }
+
+    #prod-select-1:checked ~ .section .card-1 .add-bag-btn,
+    #prod-select-2:checked ~ .section .card-2 .add-bag-btn,
+    #prod-select-3:checked ~ .section .card-3 .add-bag-btn,
+    #prod-select-4:checked ~ .section .card-4 .add-bag-btn,
+    #prod-select-5:checked ~ .section .card-5 .add-bag-btn,
+    #prod-select-6:checked ~ .section .card-6 .add-bag-btn {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+    }
+
+    #prod-select-1:checked ~ .section .card-1 .add-bag-btn .default-text,
+    #prod-select-2:checked ~ .section .card-2 .add-bag-btn .default-text,
+    #prod-select-3:checked ~ .section .card-3 .add-bag-btn .default-text,
+    #prod-select-4:checked ~ .section .card-4 .add-bag-btn .default-text,
+    #prod-select-5:checked ~ .section .card-5 .add-bag-btn .default-text,
+    #prod-select-6:checked ~ .section .card-6 .add-bag-btn .default-text {
+      display: none;
+    }
+
+    #prod-select-1:checked ~ .section .card-1 .add-bag-btn .added-text,
+    #prod-select-2:checked ~ .section .card-2 .add-bag-btn .added-text,
+    #prod-select-3:checked ~ .section .card-3 .add-bag-btn .added-text,
+    #prod-select-4:checked ~ .section .card-4 .add-bag-btn .added-text,
+    #prod-select-5:checked ~ .section .card-5 .add-bag-btn .added-text,
+    #prod-select-6:checked ~ .section .card-6 .add-bag-btn .added-text {
+      display: inline;
+    }
+
+    /* ==========================================================================
+       7. PURE CSS :TARGET QUICK-VIEW MODALS
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay:target {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      display: block;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      z-index: 5;
+    }
+
+    .modal-close:hover {
+      background: var(--accent-cognac);
+    }
+
+    .modal-content {
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-content h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+      margin-bottom: 1rem;
+    }
+
+    .modal-specs {
+      margin: 1rem 0 1.5rem;
+      padding: 1rem;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-specs li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* ==========================================================================
+       8. ABOUT SECTION (Yashvi & Tejasvi Dagar - K.R. Mangalam University)
+       ========================================================================== */
+    .about-section {
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(255, 158, 0, 0.1), transparent 45%),
+        var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .about-story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .about-quote-mark {
+      font-family: 'Syne', sans-serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--accent-amber);
+      opacity: 0.35;
+      margin-bottom: -1rem;
+    }
+
+    .leadership-highlight {
+      background: linear-gradient(135deg, rgba(255, 158, 0, 0.14), rgba(200, 75, 17, 0.16));
+      border-left: 4px solid var(--accent-amber);
+      padding: 1.35rem 1.5rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 1.5rem 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .founders-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .founder-mini-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .founder-mini-card:hover {
+      border-color: var(--accent-amber);
+      transform: translateY(-4px);
+    }
+
+    .founder-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-cognac));
+      color: #0b0a09;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .founder-mini-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .founder-mini-card span {
+      font-size: 0.82rem;
+      color: var(--accent-amber);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .founder-mini-card p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .about-pillars {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      gap: 1.15rem;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .pillar-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+      background: rgba(255, 158, 0, 0.12);
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+    }
+
+    .pillar-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       9. CONTACT & FEEDBACK SECTION
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3rem;
+      align-items: stretch;
+    }
+
+    .contact-info-box {
+      background: linear-gradient(160deg, var(--bg-card), #241913);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .email-highlight-card {
+      background: rgba(11, 10, 9, 0.65);
+      border: 1px solid var(--accent-amber);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      margin: 1.75rem 0;
+    }
+
+    .email-highlight-card span {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .email-link {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      word-break: break-all;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .email-link:hover {
+      color: var(--accent-amber-hover);
+      text-decoration: underline;
+    }
+
+    .contact-details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-detail-item strong {
+      color: var(--text-primary);
+    }
+
+    .feedback-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .feedback-form-card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feedback-form-card > p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 0 3px rgba(255, 158, 0, 0.16);
+    }
+
+    textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    /* Star Rating Radio Buttons in Pure CSS */
+    .rating-group {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      gap: 0.35rem;
+    }
+
+    .rating-group input {
+      display: none;
+    }
+
+    .rating-group label {
+      font-size: 1.6rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-bottom: 0;
+      transition: color 0.2s ease;
+    }
+
+    .rating-group label:hover,
+    .rating-group label:hover ~ label,
+    .rating-group input:checked ~ label {
+      color: var(--accent-amber);
+    }
+
+    /* ==========================================================================
+       9. CONTACT & FEEDBACK SECTION (Clean, Balanced & Executive-Quality Grid)
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    .contact-info-box {
+      background: linear-gradient(165deg, var(--bg-card) 0%, #1c1510 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-info-header h3 {
+      font-size: 1.7rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-info-header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .email-highlight-card {
+      background: rgba(11, 10, 9, 0.72);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      margin: 1.75rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .email-highlight-card span.eyebrow-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .email-link {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      word-break: break-all;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .email-link:hover {
+      color: var(--accent-amber-hover);
+      text-decoration: underline;
+    }
+
+    .direct-mail-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 158, 0, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-amber);
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .direct-mail-btn:hover {
+      background: var(--accent-amber);
+      color: #0b0a09;
+    }
+
+    .contact-details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 0.85rem 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-detail-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 158, 0, 0.12);
+      color: var(--accent-amber);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+
+    .contact-detail-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-detail-item span.detail-value {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .contact-note-footer {
+      margin-top: 1.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Organized Feedback Form Card */
+    .feedback-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .form-card-header {
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .form-card-header h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-card-header p {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    /* Pure CSS :target Confirmation Banner */
+    .feedback-confirm-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: rgba(22, 163, 74, 0.14);
+      border: 1px solid #22c55e;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      color: #dcfce7;
+      font-size: 0.9rem;
+    }
+
+    #feedback-submitted:target {
+      display: flex;
+    }
+
+    .feedback-confirm-close {
+      color: #86efac;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .organized-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 0;
+    }
+
+    .form-group label.field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0;
+    }
+
+    .form-group label.field-label span.req {
+      color: var(--accent-amber);
+    }
+
+    .form-control {
+      width: 100%;
+      height: 48px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0 1rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    select.form-control {
+      cursor: pointer;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--accent-amber) 50%),
+                        linear-gradient(135deg, var(--accent-amber) 50%, transparent 50%);
+      background-position: calc(100% - 18px) calc(50% - 2px),
+                           calc(100% - 13px) calc(50% - 2px);
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 2.4rem;
+    }
+
+    .form-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-amber);
+      background-color: #191613;
+      box-shadow: 0 0 0 3px rgba(255, 158, 0, 0.16);
+    }
+
+    textarea.form-control {
+      height: auto;
+      min-height: 132px;
+      padding: 0.9rem 1rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    /* Uniform-Height Star Rating Box in Pure CSS */
+    .rating-box {
+      height: 48px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .rating-box:hover {
+      border-color: var(--border-strong);
+    }
+
+    .rating-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .rating-group {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .rating-group input {
+      display: none;
+    }
+
+    .rating-group label {
+      font-size: 1.45rem;
+      line-height: 1;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-bottom: 0;
+      padding: 0 0.1rem;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .rating-group label:hover,
+    .rating-group label:hover ~ label,
+    .rating-group input:checked ~ label {
+      color: var(--accent-amber);
+      transform: scale(1.12);
+    }
+
+    .form-actions-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      height: 52px;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .form-privacy-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .demo-disclaimer-banner {
+      margin-top: 1.5rem;
+      background: rgba(255, 158, 0, 0.12);
+      border: 1px solid var(--accent-amber);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      text-align: center;
+      color: var(--accent-amber);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 0 20px rgba(255, 158, 0, 0.15);
+    }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-strong);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.15rem;
+        display: none;
+      }
+
+      #mobile-nav-toggle:checked ~ .nav-wrapper .nav-links {
+        display: flex;
+      }
+
+      .product-grid,
+      .highlights-grid,
+      .founders-cards,
+      .form-row,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-info-box,
+      .feedback-form-card {
+        padding: 1.75rem;
+      }
+
+      .hero-card img {
+        height: 390px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pure CSS Cart & Product Selection States (Top-Level Siblings for Auto-Add & Live Notification) -->
+  <input type="checkbox" id="cart-toggle" class="hidden-toggle">
+  <input type="checkbox" id="prod-select-1" class="global-bag-state">
+  <input type="checkbox" id="prod-select-2" class="global-bag-state">
+  <input type="checkbox" id="prod-select-3" class="global-bag-state">
+  <input type="checkbox" id="prod-select-4" class="global-bag-state">
+  <input type="checkbox" id="prod-select-5" class="global-bag-state">
+  <input type="checkbox" id="prod-select-6" class="global-bag-state">
+
+  <!-- Pure CSS Automatic "Added to Bag" Floating Notification Toast -->
+  <div class="bag-toast" role="status" aria-live="polite">
+    <div class="bag-toast-icon">✓</div>
+    <div class="bag-toast-text">
+      <strong>Added to Bag!</strong>
+      <span>Selected item is now in your RAFTAAR bag (<span class="bag-items-counter-text"></span>).</span>
+    </div>
+    <label for="cart-toggle" class="bag-toast-open">View Bag</label>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <label for="cart-toggle" class="cart-drawer-overlay" aria-label="Close bag"></label>
+  <aside class="cart-drawer" aria-label="Shopping Bag">
+    <div>
+      <div class="drawer-header">
+        <h3 class="brand-font"><span class="raftaar-animated">RAFTAAR</span> BAG</h3>
+        <label for="cart-toggle" class="close-drawer" title="Close">✕</label>
+      </div>
+      <div class="drawer-items">
+        <div class="empty-bag-msg">
+          Your RAFTAAR bag is currently empty.<br>Click any product in the collection to automatically add it here!
+        </div>
+
+        <div class="drawer-item bag-item-1">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=300&q=80" alt="Apex Moto Leather Jacket">
+          <div class="drawer-item-info">
+            <h4>Apex Moto Leather Jacket</h4>
+            <p>Size: L • Obsidian Black</p>
+            <div class="drawer-item-price">₹2,499</div>
+          </div>
+          <label for="prod-select-1" class="remove-item-btn" title="Remove">Remove</label>
+        </div>
+
+        <div class="drawer-item bag-item-2">
+          <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=300&q=80" alt="Cognac Aviator Shearling">
+          <div class="drawer-item-info">
+            <h4>Cognac Aviator Shearling</h4>
+            <p>Size: M • Burnt Cognac</p>
+            <div class="drawer-item-price">₹2,999</div>
+          </div>
+          <label for="prod-select-2" class="remove-item-btn" title="Remove">Remove</label>
+        </div>
+
+        <div class="drawer-item bag-item-3">
+          <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=300&q=80" alt="Noir Matrix Trench Coat">
+          <div class="drawer-item-info">
+            <h4>Noir Matrix Trench Coat</h4>
+            <p>Size: L • Matte Noir</p>
+            <div class="drawer-item-price">₹3,499</div>
+          </div>
+          <label for="prod-select-3" class="remove-item-btn" title="Remove">Remove</label>
+        </div>
+
+        <div class="drawer-item bag-item-4">
+          <img src="https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=300&q=80" alt="Ignite Cafe Racer Jacket">
+          <div class="drawer-item-info">
+            <h4>Ignite Cafe Racer Jacket</h4>
+            <p>Size: M • Crimson Espresso</p>
+            <div class="drawer-item-price">₹2,199</div>
+          </div>
+          <label for="prod-select-4" class="remove-item-btn" title="Remove">Remove</label>
+        </div>
+
+        <div class="drawer-item bag-item-5">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=300&q=80" alt="Vanguard Leather Trousers">
+          <div class="drawer-item-info">
+            <h4>Vanguard Leather Trousers</h4>
+            <p>Size: M • Jet Black</p>
+            <div class="drawer-item-price">₹1,799</div>
+          </div>
+          <label for="prod-select-5" class="remove-item-btn" title="Remove">Remove</label>
+        </div>
+
+        <div class="drawer-item bag-item-6">
+          <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=300&q=80" alt="Heritage Leather Overshirt">
+          <div class="drawer-item-info">
+            <h4>Heritage Leather Overshirt</h4>
+            <p>Size: L • Saddle Tan</p>
+            <div class="drawer-item-price">₹1,999</div>
+          </div>
+          <label for="prod-select-6" class="remove-item-btn" title="Remove">Remove</label>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Selected Items</span>
+        <span class="bag-items-counter-text" style="color: var(--accent-amber);"></span>
+      </div>
+      <a href="#contact" class="btn-primary" style="width: 100%;">Proceed to Inquiry (Demo)</a>
+    </div>
+  </aside>
+
+  <!-- Top Announcement Banner -->
+  <div class="announcement-bar">
+    ⚡ Student-Friendly Luxury Leather • Affordable Drops Starting at ₹1,799 • Demo Storefront
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="navbar">
+    <div class="container">
+      <!-- Pure CSS Mobile Menu Toggle -->
+      <input type="checkbox" id="mobile-nav-toggle" class="hidden-toggle">
+      <div class="nav-wrapper">
+        <a href="#home" class="logo">
+          <span class="logo-badge">R</span>
+          <span class="brand-font raftaar-animated">RAFTAAR</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#home">Home</a>
+          <a href="#contact">Contact & Feedback</a>
+          <a href="#collection">Collection</a>
+          <a href="#about">About Us</a>
+        </nav>
+
+        <div class="nav-actions">
+          <label for="cart-toggle" class="cart-btn">
+            <span>🛍️ Bag</span>
+            <span class="cart-count" aria-label="Items in bag"></span>
+          </label>
+          <label for="mobile-nav-toggle" class="mobile-menu-btn" aria-label="Toggle Menu">☰</label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill">🔥 Engineered for Velocity & Affordable Luxury</div>
+          <h1 class="hero-title">
+            UNLEASH BOLD <span class="text-gradient">LEATHER CRAFT</span> WITH <span class="raftaar-animated">RAFTAAR</span>
+          </h1>
+          <p class="hero-subtitle">
+            Architectural silhouettes, supple faux & full-grain hides, and fearless streetwear attitude—priced for everyday trendsetters. Click any product below to automatically add it to your bag!
+          </p>
+          <div class="hero-cta-group">
+            <a href="#collection" class="btn-primary">Explore Affordable Drops →</a>
+            <a href="#about" class="btn-secondary">Meet the Founders</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h3>₹1,799</h3>
+              <p>Starting Price</p>
+            </div>
+            <div class="stat-item">
+              <h3>1-Click</h3>
+              <p>Auto-Add to Bag</p>
+            </div>
+            <div class="stat-item">
+              <h3>4.9 ★</h3>
+              <p>Student Rated</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" alt="RAFTAAR Signature Black Leather Jacket">
+            <div class="hero-floating-tag">
+              <div>
+                <span>Signature Drop • 01</span>
+                <strong>Veloce Heavyweight Biker</strong>
+              </div>
+              <label for="prod-select-1" class="btn-primary" style="padding: 0.55rem 1.15rem; font-size: 0.85rem; cursor: pointer;">Select ₹2,499</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       DEDICATED CONTACT & FEEDBACK SECTION (Placed Near Top Right Below Hero)
+       ========================================================================== -->
+  <section id="contact" class="section" style="background: var(--bg-surface); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Connect With Us</span>
+        <h2 class="section-title">Contact & <span class="text-gradient">Customer Feedback</span></h2>
+        <p class="section-desc">
+          Have a question about sizing, leather styles, or want to share feedback on our website? Reach out directly or complete the organized form below.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Left Column: Clean Direct Contact Card -->
+        <div class="contact-info-box">
+          <div>
+            <div class="contact-info-header">
+              <span class="section-eyebrow">Direct Studio Support</span>
+              <h3>Get in Touch with <span class="raftaar-animated">RAFTAAR</span></h3>
+              <p>
+                We personally review every message and feedback note. Connect with Yashvi & Tejasvi Dagar anytime through our official studio email.
+              </p>
+            </div>
+
+            <div class="email-highlight-card">
+              <span class="eyebrow-label">Official Studio Email</span>
+              <a href="mailto:tejasvidagar20@gmail.com" class="email-link">
+                ✉️ tejasvidagar20@gmail.com
+              </a>
+              <a href="mailto:tejasvidagar20@gmail.com?subject=RAFTAAR%20Store%20Inquiry" class="direct-mail-btn">
+                Compose Direct Email ↗
+              </a>
+            </div>
+
+            <div class="contact-details-list">
+              <div class="contact-detail-item">
+                <span class="contact-detail-icon">👤</span>
+                <div>
+                  <strong>Owners & Directors</strong>
+                  <span class="detail-value">Yashvi & Tejasvi Dagar</span>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-detail-icon">🎓</span>
+                <div>
+                  <strong>Campus & Affiliation</strong>
+                  <span class="detail-value">1st Year B.Tech, K.R. Mangalam University, Gurugram</span>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <span class="contact-detail-icon">⏱️</span>
+                <div>
+                  <strong>Response Hours</strong>
+                  <span class="detail-value">Mon – Sat • 10:00 AM – 7:00 PM IST (Within 24 Hrs)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-note-footer">
+            Need quick assistance? Use the direct email button above or submit the structured feedback form alongside.
+          </div>
+        </div>
+
+        <!-- Right Column: Neat, Organized Feedback Form Card -->
+        <div class="feedback-form-card" id="feedback-box">
+          <div>
+            <div class="form-card-header">
+              <h3>Share Your Feedback</h3>
+              <p>Tell us what you think about RAFTAAR or suggest new leather pieces you'd like to see next.</p>
+            </div>
+
+            <!-- Pure CSS :target Confirmation Alert Banner -->
+            <div id="feedback-submitted" class="feedback-confirm-banner" role="status">
+              <span>✅ <strong>Thank you!</strong> Your feedback has been prepared for <strong>tejasvidagar20@gmail.com</strong>.</span>
+              <a href="#feedback-box" class="feedback-confirm-close" aria-label="Dismiss notification">Dismiss</a>
+            </div>
+
+            <form class="organized-form" action="mailto:tejasvidagar20@gmail.com" method="post" enctype="text/plain">
+              <!-- Row 1: Full Name & Email Address -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sender-name" class="field-label">Full Name <span class="req">*</span></label>
+                  <input type="text" id="sender-name" name="Name" class="form-control" placeholder="e.g., Aarav Sharma" required>
+                </div>
+                <div class="form-group">
+                  <label for="sender-email" class="field-label">Email Address <span class="req">*</span></label>
+                  <input type="email" id="sender-email" name="Email" class="form-control" placeholder="you@example.com" required>
+                </div>
+              </div>
+
+              <!-- Row 2: Feedback Topic Dropdown & Uniform 5-Star Rating Box -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="feedback-topic" class="field-label">Feedback Topic</label>
+                  <select id="feedback-topic" name="Topic" class="form-control">
+                    <option value="Website Experience">Website Design & Experience</option>
+                    <option value="Leather Collection">Leather Jacket & Apparel Inquiry</option>
+                    <option value="Custom Sizing">Sizing & Fit Assistance</option>
+                    <option value="General Appreciation">Note for Yashvi & Tejasvi</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label">Rate Experience</label>
+                  <div class="rating-box">
+                    <span class="rating-hint">Select stars</span>
+                    <div class="rating-group" aria-label="Star Rating">
+                      <input type="radio" id="star5" name="Rating" value="5 Stars" checked>
+                      <label for="star5" title="5 stars">★</label>
+                      <input type="radio" id="star4" name="Rating" value="4 Stars">
+                      <label for="star4" title="4 stars">★</label>
+                      <input type="radio" id="star3" name="Rating" value="3 Stars">
+                      <label for="star3" title="3 stars">★</label>
+                      <input type="radio" id="star2" name="Rating" value="2 Stars">
+                      <label for="star2" title="2 stars">★</label>
+                      <input type="radio" id="star1" name="Rating" value="1 Star">
+                      <label for="star1" title="1 star">★</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 3: Spacious Message Textarea -->
+              <div class="form-group">
+                <label for="feedback-message" class="field-label">Your Message <span class="req">*</span></label>
+                <textarea id="feedback-message" name="Feedback" class="form-control" placeholder="Write your feedback, product review, or inquiry here..." required></textarea>
+              </div>
+
+              <!-- Row 4: Full-Width Submit Button & Pure-CSS Confirmation Trigger -->
+              <div class="form-actions-row">
+                <button type="submit" class="btn-primary form-submit-btn">
+                  Send Feedback 🚀
+                </button>
+                <div class="form-privacy-note">
+                  Directs to <strong>tejasvidagar20@gmail.com</strong> • <a href="#feedback-submitted" style="color: var(--accent-amber); text-decoration: underline;">Preview Confirmation Alert</a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       COLLECTION SECTION
+       ========================================================================== -->
+  <section id="collection" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Curated Streetwear</span>
+        <h2 class="section-title">Signature <span class="text-gradient">Leather Drops</span></h2>
+        <p class="section-desc">
+          Click any item to automatically add it to your RAFTAAR bag, or filter by category below.
+        </p>
+      </div>
+
+      <input type="radio" name="category-filter" id="filter-all" class="filter-radio" checked>
+      <input type="radio" name="category-filter" id="filter-jackets" class="filter-radio">
+      <input type="radio" name="category-filter" id="filter-coats" class="filter-radio">
+      <input type="radio" name="category-filter" id="filter-apparel" class="filter-radio">
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter Leather Collection">
+        <label for="filter-all" class="filter-label">All Pieces (6)</label>
+        <label for="filter-jackets" class="filter-label">Moto & Racer Jackets</label>
+        <label for="filter-coats" class="filter-label">Aviators & Trenches</label>
+        <label for="filter-apparel" class="filter-label">Trousers & Overshirts</label>
+      </div>
+
+      <!-- 6 Distinct Leather Products (Click product image/title or button to auto-add to bag) -->
+      <div class="product-grid">
+
+        <!-- Product 1 -->
+        <article class="product-card card-1" data-category="jackets">
+          <div class="product-img-wrap">
+            <span class="product-badge">Bestseller • 45% OFF</span>
+            <label for="prod-select-1" class="product-select-overlay" title="Click to add to bag">
+              <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80" alt="Apex Moto Leather Jacket">
+            </label>
+            <a href="#modal-1" class="quick-view-trigger">👁️ Quick View</a>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Moto Jacket</span>
+              <span>Obsidian Black</span>
+            </div>
+            <label for="prod-select-1" style="cursor: pointer;">
+              <h3 class="product-title">Apex Moto Leather Jacket</h3>
+            </label>
+            <p class="product-desc">Asymmetrical zip front crafted from supple drum-dyed leather with satin quilted lining.</p>
+            <div class="size-selector">
+              <span class="label">Sizes:</span>
+              <span class="size-pill">S</span>
+              <span class="size-pill">M</span>
+              <span class="size-pill">L</span>
+              <span class="size-pill">XL</span>
+            </div>
+            <div class="product-footer">
+              <div class="price-block">
+                <span class="price-main">₹2,499</span>
+                <span class="price-sub" style="text-decoration: line-through;">₹4,499</span>
+              </div>
+              <div>
+                <label for="prod-select-1" class="add-bag-btn">
+                  <span class="default-text">+ Select & Add</span>
+                  <span class="added-text">✓ Added to Bag</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card card-2" data-category="coats">
+          <div class="product-img-wrap">
+            <span class="product-badge">Winter Icon • 40% OFF</span>
+            <label for="prod-select-2" class="product-select-overlay" title="Click to add to bag">
+              <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=700&q=80" alt="Cognac Aviator Shearling">
+            </label>
+            <a href="#modal-2" class="quick-view-trigger">👁️ Quick View</a>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Aviator Coat</span>
+              <span>Burnt Cognac</span>
+            </div>
+            <label for="prod-select-2" style="cursor: pointer;">
+              <h3 class="product-title">Cognac Aviator Shearling</h3>
+            </label>
+            <p class="product-desc">Rich cognac leather paired with plush faux-shearling collar and buckled waist tabs.</p>
+            <div class="size-selector">
+              <span class="label">Sizes:</span>
+              <span class="size-pill">S</span>
+              <span class="size-pill">M</span>
+              <span class="size-pill">L</span>
+              <span class="size-pill">XL</span>
+            </div>
+            <div class="product-footer">
+              <div class="price-block">
+                <span class="price-main">₹2,999</span>
+                <span class="price-sub" style="text-decoration: line-through;">₹4,999</span>
+              </div>
+              <div>
+                <label for="prod-select-2" class="add-bag-btn">
+                  <span class="default-text">+ Select & Add</span>
+                  <span class="added-text">✓ Added to Bag</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card card-3" data-category="coats">
+          <div class="product-img-wrap">
+            <span class="product-badge">Limited Drop • 42% OFF</span>
+            <label for="prod-select-3" class="product-select-overlay" title="Click to add to bag">
+              <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=80" alt="Noir Matrix Trench Coat">
+            </label>
+            <a href="#modal-3" class="quick-view-trigger">👁️ Quick View</a>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Long Trench</span>
+              <span>Matte Noir</span>
+            </div>
+            <label for="prod-select-3" style="cursor: pointer;">
+              <h3 class="product-title">Noir Matrix Trench Coat</h3>
+            </label>
+            <p class="product-desc">Full-length tailored leather trench with belted waist, storm flaps, and sleek minimalist drape.</p>
+            <div class="size-selector">
+              <span class="label">Sizes:</span>
+              <span class="size-pill">S</span>
+              <span class="size-pill">M</span>
+              <span class="size-pill">L</span>
+              <span class="size-pill">XL</span>
+            </div>
+            <div class="product-footer">
+              <div class="price-block">
+                <span class="price-main">₹3,499</span>
+                <span class="price-sub" style="text-decoration: line-through;">₹5,999</span>
+              </div>
+              <div>
+                <label for="prod-select-3" class="add-bag-btn">
+                  <span class="default-text">+ Select & Add</span>
+                  <span class="added-text">✓ Added to Bag</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card card-4" data-category="jackets">
+          <div class="product-img-wrap">
+            <span class="product-badge">New Drop • 45% OFF</span>
+            <label for="prod-select-4" class="product-select-overlay" title="Click to add to bag">
+              <img src="https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=700&q=80" alt="Ignite Cafe Racer Jacket">
+            </label>
+            <a href="#modal-4" class="quick-view-trigger">👁️ Quick View</a>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Cafe Racer</span>
+              <span>Crimson Espresso</span>
+            </div>
+            <label for="prod-select-4" style="cursor: pointer;">
+              <h3 class="product-title">Ignite Cafe Racer Jacket</h3>
+            </label>
+            <p class="product-desc">Streamlined snap-tab collar racer jacket built for clean lines and effortless day-to-night wear.</p>
+            <div class="size-selector">
+              <span class="label">Sizes:</span>
+              <span class="size-pill">S</span>
+              <span class="size-pill">M</span>
+              <span class="size-pill">L</span>
+              <span class="size-pill">XL</span>
+            </div>
+            <div class="product-footer">
+              <div class="price-block">
+                <span class="price-main">₹2,199</span>
+                <span class="price-sub" style="text-decoration: line-through;">₹3,999</span>
+              </div>
+              <div>
+                <label for="prod-select-4" class="add-bag-btn">
+                  <span class="default-text">+ Select & Add</span>
+                  <span class="added-text">✓ Added to Bag</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 5 -->
+        <article class="product-card card-5" data-category="apparel">
+          <div class="product-img-wrap">
+            <span class="product-badge">Value Pick • 48% OFF</span>
+            <label for="prod-select-5" class="product-select-overlay" title="Click to add to bag">
+              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80" alt="Vanguard Tapered Leather Trousers">
+            </label>
+            <a href="#modal-5" class="quick-view-trigger">👁️ Quick View</a>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Trousers</span>
+              <span>Jet Black</span>
+            </div>
+            <label for="prod-select-5" style="cursor: pointer;">
+              <h3 class="product-title">Vanguard Leather Trousers</h3>
+            </label>
+            <p class="product-desc">Supple straight-tapered leather trousers with articulated knee panels and breathable cotton lining.</p>
+            <div class="size-selector">
+              <span class="label">Sizes:</span>
+              <span class="size-pill">S</span>
+              <span class="size-pill">M</span>
+              <span class="size-pill">L</span>
+              <span class="size-pill">XL</span>
+            </div>
+            <div class="product-footer">
+              <div class="price-block">
+                <span class="price-main">₹1,799</span>
+                <span class="price-sub" style="text-decoration: line-through;">₹3,499</span>
+              </div>
+              <div>
+                <label for="prod-select-5" class="add-bag-btn">
+                  <span class="default-text">+ Select & Add</span>
+                  <span class="added-text">✓ Added to Bag</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 6 -->
+        <article class="product-card card-6" data-category="apparel">
+          <div class="product-img-wrap">
+            <span class="product-badge">Editor's Pick • 47% OFF</span>
+            <label for="prod-select-6" class="product-select-overlay" title="Click to add to bag">
+              <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80" alt="Amber Heritage Leather Overshirt">
+            </label>
+            <a href="#modal-6" class="quick-view-trigger">👁️ Quick View</a>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span>Overshirt</span>
+              <span>Saddle Tan</span>
+            </div>
+            <label for="prod-select-6" style="cursor: pointer;">
+              <h3 class="product-title">Heritage Leather Overshirt</h3>
+            </label>
+            <p class="product-desc">Lightweight suede-finish leather shacket with matte press studs and utility chest pockets.</p>
+            <div class="size-selector">
+              <span class="label">Sizes:</span>
+              <span class="size-pill">S</span>
+              <span class="size-pill">M</span>
+              <span class="size-pill">L</span>
+              <span class="size-pill">XL</span>
+            </div>
+            <div class="product-footer">
+              <div class="price-block">
+                <span class="price-main">₹1,999</span>
+                <span class="price-sub" style="text-decoration: line-through;">₹3,799</span>
+              </div>
+              <div>
+                <label for="prod-select-6" class="add-bag-btn">
+                  <span class="default-text">+ Select & Add</span>
+                  <span class="added-text">✓ Added to Bag</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PURE CSS :TARGET QUICK VIEW MODALS (Compact & Text-Focused, No Large Bottom Images)
+       ========================================================================== -->
+  <div id="modal-1" class="modal-overlay">
+    <div class="modal-card">
+      <a href="#collection" class="modal-close" aria-label="Close modal">✕</a>
+      <div class="modal-content">
+        <span class="section-eyebrow">RAFTAAR Signature Series</span>
+        <h3>Apex Moto Leather Jacket</h3>
+        <div class="modal-price">₹2,499 <span style="font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through;">₹4,499</span></div>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">Built with heavyweight drum-dyed leather that molds to your body over time, creating a custom patina unique to your journey.</p>
+        <ul class="modal-specs">
+          <li>• <strong>Material:</strong> 100% Supple Drum-Dyed Hide</li>
+          <li>• <strong>Hardware:</strong> Custom Gunmetal YKK Zippers</li>
+          <li>• <strong>Care:</strong> Professional Leather Conditioning Only</li>
+        </ul>
+        <a href="#collection" class="btn-primary">Back to Collection</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-2" class="modal-overlay">
+    <div class="modal-card">
+      <a href="#collection" class="modal-close" aria-label="Close modal">✕</a>
+      <div class="modal-content">
+        <span class="section-eyebrow">Winter Cold-Weather Drop</span>
+        <h3>Cognac Aviator Shearling</h3>
+        <div class="modal-price">₹2,999 <span style="font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through;">₹4,999</span></div>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">Inspired by classic high-altitude flight jackets, re-engineered with modern proportions and a rich cognac burnished finish.</p>
+        <ul class="modal-specs">
+          <li>• <strong>Material:</strong> Burnished Cognac Leather & Shearling</li>
+          <li>• <strong>Warmth Rating:</strong> Sub-Zero Thermal Insulation</li>
+          <li>• <strong>Fit:</strong> Relaxed Boxy Streetwear Fit</li>
+        </ul>
+        <a href="#collection" class="btn-primary">Back to Collection</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-3" class="modal-overlay">
+    <div class="modal-card">
+      <a href="#collection" class="modal-close" aria-label="Close modal">✕</a>
+      <div class="modal-content">
+        <span class="section-eyebrow">Runway Capsule</span>
+        <h3>Noir Matrix Trench Coat</h3>
+        <div class="modal-price">₹3,499 <span style="font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through;">₹5,999</span></div>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">Command every room with an elongated matte-noir leather silhouette featuring precision lapel tailoring and storm protection.</p>
+        <ul class="modal-specs">
+          <li>• <strong>Material:</strong> Supple Matte Nappa Leather</li>
+          <li>• <strong>Closure:</strong> Hidden Placket + Removable Waist Belt</li>
+          <li>• <strong>Lining:</strong> Breathable Viscose Satin</li>
+        </ul>
+        <a href="#collection" class="btn-primary">Back to Collection</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-4" class="modal-overlay">
+    <div class="modal-card">
+      <a href="#collection" class="modal-close" aria-label="Close modal">✕</a>
+      <div class="modal-content">
+        <span class="section-eyebrow">Velocity Essentials</span>
+        <h3>Ignite Cafe Racer Jacket</h3>
+        <div class="modal-price">₹2,199 <span style="font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through;">₹3,999</span></div>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">Zero excess hardware. Pure aerodynamic lines in a deep crimson-espresso tone designed for everyday versatility.</p>
+        <ul class="modal-specs">
+          <li>• <strong>Material:</strong> Hand-Waxed Aniline Leather</li>
+          <li>• <strong>Collar:</strong> Mandarin Snap-Button Collar</li>
+          <li>• <strong>Pockets:</strong> 2 Zippered Welt + 2 Interior Pockets</li>
+        </ul>
+        <a href="#collection" class="btn-primary">Back to Collection</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-5" class="modal-overlay">
+    <div class="modal-card">
+      <a href="#collection" class="modal-close" aria-label="Close modal">✕</a>
+      <div class="modal-content">
+        <span class="section-eyebrow">Statement Bottoms</span>
+        <h3>Vanguard Leather Trousers</h3>
+        <div class="modal-price">₹1,799 <span style="font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through;">₹3,499</span></div>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">Buttery-soft leather tailored into a modern straight-tapered leg with ergonomic knee seam reinforcement.</p>
+        <ul class="modal-specs">
+          <li>• <strong>Material:</strong> Ultra-Soft Grade-A Leather</li>
+          <li>• <strong>Interior:</strong> Full-Length Stretch Cotton Lining</li>
+          <li>• <strong>Styling:</strong> Pairs seamlessly with any RAFTAAR jacket</li>
+        </ul>
+        <a href="#collection" class="btn-primary">Back to Collection</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-6" class="modal-overlay">
+    <div class="modal-card">
+      <a href="#collection" class="modal-close" aria-label="Close modal">✕</a>
+      <div class="modal-content">
+        <span class="section-eyebrow">Transitional Layering</span>
+        <h3>Heritage Leather Overshirt</h3>
+        <div class="modal-price">₹1,999 <span style="font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through;">₹3,799</span></div>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">Light enough to wear as a shirt, structured enough to layer as a jacket. Finished in warm saddle tan.</p>
+        <ul class="modal-specs">
+          <li>• <strong>Material:</strong> Velvety Nubuck Finish</li>
+          <li>• <strong>Fastening:</strong> Matte Obsidian Snap Buttons</li>
+          <li>• <strong>Weight:</strong> Featherlight Everyday Layer</li>
+        </ul>
+        <a href="#collection" class="btn-primary">Back to Collection</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ABOUT SECTION (Featuring Yashvi & Tejasvi Dagar - K.R. Mangalam University)
+       ========================================================================== -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Behind The Brand</span>
+        <h2 class="section-title">Where <span class="text-gradient">Tech Vision</span> Meets Leather Craft</h2>
+        <p class="section-desc">
+          RAFTAAR was born from a passion for bold design, engineering precision, and next-generation digital commerce.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <!-- Founders & Leadership Card -->
+        <div class="about-story-card">
+          <div class="about-quote-mark">“</div>
+          <h3 style="font-size: 1.65rem; margin-bottom: 1rem;">Leadership & Vision</h3>
+          
+          <div class="leadership-highlight">
+            The owner and the director of the website are Yashvi and Tejasvi Dagar. We are first year B.Tech students at K.R. Mangalam University and tech enthusiasts.
+          </div>
+
+          <p style="color: var(--text-secondary); font-size: 0.98rem;">
+            Combining our engineering mindset from K.R. Mangalam University with an eye for high-impact streetwear, we created <strong>RAFTAAR</strong> to redefine how luxury leather clothing is experienced online—fast, fearless, and meticulously crafted.
+          </p>
+
+          <div class="founders-cards">
+            <div class="founder-mini-card">
+              <div class="founder-avatar">Y</div>
+              <h4>Yashvi</h4>
+              <span>Owner & Co-Director</span>
+              <p>1st Year B.Tech Student • K.R. Mangalam University • Tech Enthusiast</p>
+            </div>
+            <div class="founder-mini-card">
+              <div class="founder-avatar">TD</div>
+              <h4>Tejasvi Dagar</h4>
+              <span>Owner & Co-Director</span>
+              <p>1st Year B.Tech Student • K.R. Mangalam University • Tech Enthusiast</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand Philosophy Pillars -->
+        <div class="about-pillars">
+          <div class="pillar-card">
+            <div class="pillar-num">01</div>
+            <div>
+              <h4>Built by Tech Enthusiasts</h4>
+              <p>As first-year B.Tech innovators at K.R. Mangalam University, we apply structured problem-solving and clean web architecture to every detail of the RAFTAAR experience.</p>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-num">02</div>
+            <div>
+              <h4>Uncompromising Leather Quality</h4>
+              <p>Every RAFTAAR jacket, coat, and overshirt is cut from authentic full-grain leather that ages with character and stands up to years of wear.</p>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-num">03</div>
+            <div>
+              <h4>Speed & Bold Identity ("RAFTAAR")</h4>
+              <p>Inspired by momentum and fearless self-expression, our silhouettes are tailored for modern trailblazers who refuse to blend into the crowd.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <span class="logo-badge">R</span>
+            <span class="brand-font raftaar-animated">RAFTAAR</span>
+          </a>
+          <p>
+            Bold, handcrafted leather outerwear & streetwear at affordable prices. Founded and directed by Yashvi & Tejasvi Dagar.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#collection">Leather Collection</a></li>
+            <li><a href="#about">About the Founders</a></li>
+            <li><a href="#contact">Contact & Feedback</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#collection">Biker & Moto Jackets</a></li>
+            <li><a href="#collection">Shearling Aviators</a></li>
+            <li><a href="#collection">Leather Trench Coats</a></li>
+            <li><a href="#collection">Trousers & Overshirts</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Official Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:tejasvidagar20@gmail.com" style="color: var(--accent-amber); font-weight: 600;">tejasvidagar20@gmail.com</a></li>
+            <li style="color: var(--text-secondary); font-size: 0.9rem;">K.R. Mangalam University</li>
+            <li style="color: var(--text-secondary); font-size: 0.9rem;">Gurugram, Haryana, India</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 RAFTAAR Leather Clothing. All Rights Reserved.</div>
+        <div>Owned & Directed by <strong style="color: var(--text-primary);">Yashvi & Tejasvi Dagar</strong> (1st Year B.Tech, K.R. Mangalam University)</div>
+      </div>
+
+      <div class="demo-disclaimer-banner">
+        ⚠️ Disclaimer: This is a demo site — we do not deliver any orders.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
